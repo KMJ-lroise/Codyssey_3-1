@@ -1,0 +1,34 @@
+# AWS 및 SSH 인증 파일
+.aws/
+.ssh/
+*.pem
+*.ppk
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials
+*credentials*.csv
+*accessKeys*.csv
+
+# 환경변수와 로컬 비밀 정보
+.env
+.env.*
+*.env
+secrets/
+secrets.json
+api_key.txt
+password*.txt
+
+# Python과 임시 실행 기록
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+*.tmp
+.bash_history
+ConsoleHost_history.txt
+Thumbs.db
+.DS_Store
