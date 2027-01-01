@@ -41,9 +41,9 @@ Windows PC
 
 | 파일 | 기록할 내용 |
 | --- | --- |
-| `docs/run-log.md` | 직접 실행한 명령과 출력 원문, 웹·AI 응답, 보너스 비교표 |
-| `docs/cleanup-checklist.md` | 자원별 식별자와 생성 시각, 과금 시작 시점, 정리 후 조회 결과, CloudTrail 이벤트 2건 |
-| `docs/troubleshooting.md` | 실제 오류 문구, 원인 확인 과정, 조치와 결과 |
+| [run-log.md](docs/run-log.md) | 직접 실행한 명령과 출력 원문, 웹·AI 응답, 보너스 비교표 |
+| [cleanup-checklist.md](docs/cleanup-checklist.md) | 자원별 식별자와 생성 시각, 과금 시작 시점, 정리 후 조회 결과, CloudTrail 이벤트 2건 |
+| [troubleshooting.md](docs/troubleshooting.md) | 실제 오류 문구, 원인 확인 과정, 조치와 결과 |
 
 ## 보안과 비용 관리
 
@@ -51,3 +51,17 @@ Windows PC
 - 서버를 중지해도 저장 장치 비용은 계속 발생할 수 있다. 실습 후 서버를 종료하고 볼륨 삭제와 공인 IP 반환을 확인한다.
 - 실습용 보안 그룹과 키페어, PC의 개인 키 파일을 삭제한다. 셸 기록과 파일에 AI 키가 남았는지 확인하고 환경변수도 지운다.
 - 예산 알림은 결제를 차단하지 않는다. 실습 후 청구 내역과 크레딧 적용 금액을 다시 확인한다.
+
+## 연습과 검증
+
+[명령어와 성공 기준](docs/guide.md) · [Gemini 호출 프로그램](src/call_once.py) · [키 없이 실행하는 테스트](tests/test_call.py)
+
+저장소 폴더에서 `python3 -m unittest discover -s tests -v`를 실행한다. Windows에서는 python3 대신 py를 쓸 수 있다. 외부 요청 없이 키 누락, 성공 응답, HTTP 오류, 시간 초과, 키가 섞인 응답 차단을 확인한다.
+
+별도 Linux 환경에서 테스트 5개를 통과했다. 임시 Nginx 서버에 요청한 결과 중 상태줄, 서버 정보와 본문은 아래와 같다. 확인 후 서버를 종료했다. 실제 서울 EC2와 Gemini 응답은 아직 확인하지 않았다.
+
+```text
+HTTP/1.1 200 OK
+Server: nginx/1.26.3
+Codyssey 3-1
+```
