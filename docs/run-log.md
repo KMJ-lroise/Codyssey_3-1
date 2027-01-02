@@ -1,6 +1,6 @@
 # 실습 실행 기록
 
-**현재 단계** · AWS 계정 제한에 대해 고객지원에 문의했다. 서울 EC2와 실제 AI 호출은 아직 실행하지 않았다. [실습 안내](guide.md)에 있는 명령 중 직접 확인한 명령과 출력만 아래에 코드 블록으로 기록한다.
+**현재 단계** · AWS 계정 제한에 대해 고객지원에 문의했다. Windows에서 Gemini 호출에 성공했다. 서울 EC2 실습은 대기 중이다. [실습 안내](guide.md)에 있는 명령 중 직접 확인한 명령과 출력만 아래에 코드 블록으로 기록한다.
 
 ## 1. 계정과 비용
 
@@ -24,6 +24,36 @@
 - Nginx 설치·시작 명령, 페이지 작성, 서버 내부 HTTP 상태줄과 Server 줄 · 미실행
 - 2027년 1월 1일 Google AI Studio에서 Gemini API 키를 발급했다. 키 관리 화면에서 결제 등급이 ‘무료 등급’으로 표시되는 것을 확인했다. 키 값과 화면 캡처는 저장하지 않았다.
 - [Google 무료 서비스 약관](https://ai.google.dev/gemini-api/terms#unpaid-services)에 따르면 질문과 답변이 서비스 개선에 사용되거나 담당자의 검토 대상이 될 수 있다. 실습 질문에는 개인정보나 기밀을 넣지 않는다. 인증 키는 질문과 분리해 요청 헤더로만 전달할 예정이다.
+
+### Windows 사전 실습 · 성공
+
+Windows PowerShell과 Python 3.13.17에서 [별도 입력창 프로그램](../src/gemini_window.py)을 실행했다. 입력한 키는 프로그램 안에서만 임시 환경변수로 전달하고 실행 후 제거했다.
+
+```powershell
+cd "$HOME\Downloads"
+py gemini_window.py
+```
+
+요청과 출력 발췌 (응답 식별자와 서명 등은 생략)
+
+```text
+POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent
+{"contents": [{"parts": [{"text": "클라우드가 무엇인지 초등학생에게 한국어 한 문장으로 설명해 주세요."}]}]}
+HTTP 200
+```
+
+> 클라우드는 내 컴퓨터가 아니라 인터넷에 있는 커다란 가상 창고에 사진이나 숙제 파일을 안전하게 보관해두고, 언제 어디서든 꺼내 볼 수 있는 서비스예요.
+
+| 모델 | 종료 사유 | 질문 토큰 | 답변 토큰 | 합계 |
+|---|---|---:|---:|---:|
+| gemini-3.1-flash-lite | STOP | 19 | 43 | 62 |
+
+```text
+AI_API_KEY cleared
+```
+
+### 서울 EC2 본 실습 · 대기
+
 - 환경변수를 선택한 이유, 설정·제거 확인, 파일과 명령 기록 점검 · 미실행
 - 요청 한 건, 상태 코드, 응답 본문 전체, 모델 이름과 사용량 · 미실행
 
