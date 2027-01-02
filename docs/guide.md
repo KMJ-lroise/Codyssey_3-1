@@ -64,18 +64,19 @@ curl -I http://localhost
 
 [가격표](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite)에서 Gemini 3.1 Flash-Lite의 무료 입력·출력을 확인했다. [Google AI Studio](https://aistudio.google.com/apikey)에서 본인 계정에 무료 할당량이 있고 결제 연결 없이 키를 발급할 수 있을 때만 진행한다. 결제 등록을 요구하면 멈춘다. [무료 서비스 약관](https://ai.google.dev/gemini-api/terms#unpaid-services)에 따르면 질문과 답변을 서비스 개선에 사용하거나 담당자가 검토할 수 있다. 프로그램은 공개 가능한 질문 한 문장만 보낸다.
 
-PC에서 저장소 폴더를 열고 위 PowerShell 창에서 다음 명령으로 프로그램만 복사한다.
+SSH 접속 중이라면 먼저 Ubuntu에서 `exit`로 PowerShell에 돌아온다. 저장소의 README.md가 보이는 폴더에서 다음 명령으로 프로그램을 복사하고 다시 접속한다.
 
 ```powershell
 scp -i $key .\src\call_once.py "ubuntu@${ip}:call_once.py"
+ssh -i $key "ubuntu@$ip"
 ```
 
-Ubuntu Bash에서 다음 블록을 실행한다. 입력을 기다릴 때 개인 키가 아닌 AI 서비스의 키를 붙여 넣고 Enter를 누른다. 입력 내용은 보이지 않는다.
+Ubuntu Bash에서 아래 괄호를 포함한 블록 전체를 먼저 붙여 넣고 실행한다. 입력을 기다릴 때 개인 키가 아닌 AI 서비스의 키를 붙여 넣고 Enter를 누른다. 입력 내용은 보이지 않는다.
 
 ```bash
 (
   set +x
-  read -rsp 'AI API key > ' AI_API_KEY
+  read -rsp 'AI API key > ' AI_API_KEY </dev/tty || exit 1
   echo
   export AI_API_KEY
   if [[ -n "$AI_API_KEY" ]]; then
